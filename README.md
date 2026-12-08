@@ -1,105 +1,29 @@
+# Okta SSO and MFA
 
-# Okta SSO & MFA Lab
+Application onboarding and authentication policy validation.
 
-## Project Overview
-This lab demonstrates how to set up **Okta Single Sign-On (SSO) and Multi-Factor Authentication (MFA)** with **adaptive MFA policies** and **API-based user lifecycle automation**. Additionally, it includes **PowerShell scripts** for user provisioning and **simulated IAM governance workflows** with logging & alerting.
+**Status: design notes and lab plan.** This repository currently contains documentation only. Executable scripts, deployment configuration, and recorded test results have not been published here.
 
-## Features
-- **Okta SSO & MFA Implementation**
-- **Adaptive MFA Policies**
-- **API-Based User Lifecycle Automation**
-- **PowerShell Automation for User Management**
-- **IAM Governance Logging & Alerting**
+## Engineering approach
 
----
+1. Inventory application owners, sign-in protocols, assignments, and recovery dependencies.
+2. Define a pilot group and expected allow, deny, enrollment, and recovery outcomes.
+3. Test assigned and unassigned users, authenticator enrollment, and policy precedence.
+4. Document provisioning separately from SSO, including deactivation and session behavior.
+5. Prepare rollback criteria and an operational handoff.
 
-## Prerequisites
-- [ ] Okta Developer Account ([Sign up for free](https://developer.okta.com/))
-- [ ] Python 3.x installed
-- [ ] PowerShell (for Windows automation scripts)
-- [ ] Okta API Token (Generated in Okta Admin Console)
-- [ ] A test application for SSO configuration
+## Evidence required for a completed lab
 
----
+- Sanitized configuration and architecture showing trust boundaries.
+- Reproducible setup steps with actual dependencies and platform prerequisites.
+- Positive and negative test cases with expected and observed results.
+- Troubleshooting notes tied to captured evidence.
+- Rollback or cleanup steps and known limitations.
 
-## Project Structure
-```
- okta-sso-mfa-lab
-│──  README.md       # Documentation
-│── .env.example    # Sample environment config
-│── requirements.txt # Python dependencies
-│── setup_okta_sso.py  # Script to configure SSO & MFA in Okta
-│── user_lifecycle.ps1 # PowerShell script for user provisioning/deprovisioning
-│── alert_logging.py  # IAM Governance logging & alerting
-```
+No production outcomes or completed test runs are claimed by this plan.
 
----
+## Technical reference
 
-## Setup Instructions
+[Official guidance](https://help.okta.com/oie/en-us/content/topics/identity-engine/authenticators/phishing-resistant-auth.htm) informs this design. It does not certify that the planned lab has been implemented.
 
-### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com/yourgithubusername/okta-sso-mfa-lab.git
-cd okta-sso-mfa-lab
-```
-
-### 2️⃣ Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 3️⃣ Configure Environment Variables
-Create a `.env` file in the project root and add:
-```
-OKTA_ORG_URL=https://your-okta-domain.okta.com
-OKTA_API_TOKEN=your_api_token
-```
-
-### 4️⃣ Run the Okta SSO & MFA Setup
-```bash
-python setup_okta_sso.py
-```
-
----
-
-## Key Components
-
-### `setup_okta_sso.py` (Python)
-Handles:
-✅ **Creating an Okta Application for SSO**
-✅ **Enabling MFA Policies (Adaptive MFA, TOTP, etc.)**
-✅ **Assigning users/groups to the app**
-
-### `user_lifecycle.ps1` (PowerShell)
-Handles:
-✅ **Automated user provisioning & deprovisioning**
-✅ **Role-based access management**
-
-### `alert_logging.py` (Python)
-Handles:
-✅ **Logging IAM events (provisioning, MFA attempts, etc.)**
-✅ **Sending email alerts on critical security events**
-
----
-
-## Running IAM Governance & Automation
-### Execute User Lifecycle Management Script
-```powershell
-./user_lifecycle.ps1
-```
-
-### Start IAM Logging & Alerting
-```bash
-python alert_logging.py
-```
-
----
-
-## Next Steps
-Deploy this setup in a real-world IAM lab.  
-Extend with additional Okta Workflows or SCIM provisioning.
-
----
-
-
-
+[Return to my IAM profile](https://github.com/TechwTre)
